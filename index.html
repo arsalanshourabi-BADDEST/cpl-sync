@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<!-- saved from url=(0048)file:///C:/Users/arsal/Downloads/cpl-sync_1.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPL Sync — BAD Marketing</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0f12;
+      --surface: #161a20;
+      --border: #252b34;
+      --accent: #00e5a0;
+      --accent-dim: rgba(0,229,160,0.12);
+      --warn: #f59e0b;
+      --warn-dim: rgba(245,158,11,0.12);
+      --danger: #ef4444;
+      --danger-dim: rgba(239,68,68,0.10);
+      --text: #e8eaf0;
+      --muted: #6b7280;
+      --mono: 'IBM Plex Mono', monospace;
+      --sans: 'Inter', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 32px; height: 32px;
+      background: var(--accent);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 13px;
+      color: #0d0f12;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-text {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+    }
+
+    .logo-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--mono);
+      margin-top: 1px;
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-family: var(--mono);
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 12px;
+    }
+
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+    }
+    .dot.green { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+    .dot.yellow { background: var(--warn); }
+    .dot.red { background: var(--danger); }
+
+    main {
+      flex: 1;
+      padding: 32px;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s;
+      font-family: var(--sans);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0d0f12;
+    }
+    .btn-primary:hover:not(:disabled) { background: #00ffb3; transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .btn-secondary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-danger {
+      background: var(--danger-dim);
+      color: var(--danger);
+      border: 1px solid rgba(239,68,68,0.25);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-family: var(--mono);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 400;
+    }
+
+    .badge-green { background: var(--accent-dim); color: var(--accent); }
+    .badge-yellow { background: var(--warn-dim); color: var(--warn); }
+    .badge-red { background: var(--danger-dim); color: var(--danger); }
+    .badge-gray { background: var(--border); color: var(--muted); }
+
+    /* Steps */
+    .steps {
+      display: flex;
+      gap: 0;
+    }
+
+    .step {
+      flex: 1;
+      padding: 16px 20px;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+    .step:last-child { border-right: none; }
+
+    .step-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .step-label {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .step-status {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      font-family: var(--mono);
+    }
+
+    .step.active .step-num { color: var(--accent); }
+    .step.done .step-num { color: var(--accent); }
+    .step.done .step-label { color: var(--accent); }
+
+    /* Log */
+    .log {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 16px 20px;
+      max-height: 160px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .log-line {
+      display: flex;
+      gap: 10px;
+      line-height: 1.5;
+    }
+
+    .log-time { color: var(--muted); flex-shrink: 0; }
+    .log-msg { color: var(--text); }
+    .log-msg.success { color: var(--accent); }
+    .log-msg.warn { color: var(--warn); }
+    .log-msg.error { color: var(--danger); }
+    .log-msg.muted { color: var(--muted); }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 16px;
+      font-size: 11px;
+      font-family: var(--mono);
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      font-weight: 400;
+    }
+
+    td {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .client-name { font-weight: 500; }
+    .campaign-name { font-size: 11px; color: var(--muted); margin-top: 2px; font-family: var(--mono); }
+
+    .cpl-old { font-family: var(--mono); color: var(--muted); text-decoration: line-through; font-size: 12px; }
+    .cpl-new { font-family: var(--mono); color: var(--accent); font-weight: 600; }
+    .cpl-na { color: var(--muted); font-family: var(--mono); font-size: 12px; }
+
+    .task-id { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+    .row-status { display: flex; align-items: center; gap: 6px; font-size: 12px; font-family: var(--mono); }
+
+    /* Summary bar */
+    .summary-bar {
+      display: flex;
+      gap: 1px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .summary-item {
+      flex: 1;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .summary-item:first-child { border-radius: 8px 0 0 8px; }
+    .summary-item:last-child { border-radius: 0 8px 8px 0; }
+
+    .summary-val {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 600;
+    }
+    .summary-val.green { color: var(--accent); }
+    .summary-val.yellow { color: var(--warn); }
+    .summary-val.red { color: var(--danger); }
+
+    .summary-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Empty state */
+    .empty {
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .empty-icon { font-size: 32px; margin-bottom: 10px; }
+    .empty-title { font-weight: 500; color: var(--text); margin-bottom: 4px; }
+
+    /* Spinner */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner {
+      width: 14px; height: 14px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+    .progress-bar-wrap {
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      margin: 0 20px 16px;
+    }
+    .progress-bar {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+
+    /* Editable CPL */
+    .cpl-input {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      width: 72px;
+      text-align: right;
+    }
+    .cpl-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    /* Checkbox */
+    .row-check {
+      width: 16px; height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      main { padding: 16px; }
+      header { padding: 14px 16px; }
+      .steps { flex-direction: column; }
+      .step { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-mark">BAD</div>
+    <div>
+      <div class="logo-text">CPL Sync</div>
+      <div class="logo-sub">Google Ads → ClickUp</div>
+    </div>
+  </div>
+  <div class="status-pill">
+    <div class="dot yellow" id="conn-dot"></div>
+    <span id="conn-label">Extension not detected</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div>
+      <h1>Sync <span>Google CPL</span> to ClickUp</h1>
+      <p>Open your Google Ads campaigns page, then click <strong>Read Page</strong>. If it doesn't load properly, use the <strong>Looker Studio backup</strong>. The app will parse every client's cost-per-lead and push it to the right ClickUp task automatically.</p>
+    </div>
+    <div class="actions">
+      <button class="btn btn-secondary" id="btn-read" disabled="">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        Read Page
+      </button>
+      <button class="btn btn-secondary" id="btn-looker" disabled="">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        Looker Studio backup
+      </button>
+      <button class="btn btn-primary" id="btn-push" disabled="">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line></svg>
+        Push to ClickUp
+      </button>
+    </div>
+  </div>
+
+  <!-- Progress steps -->
+  <div class="card">
+    <div class="steps">
+      <div class="step " id="step-1">
+        <div class="step-num">01</div>
+        <div class="step-label">Connect extension</div>
+        <div class="step-status" id="step-1-status">Not detected — open this page via Claude in Chrome</div>
+      </div>
+      <div class="step" id="step-2">
+        <div class="step-num">02</div>
+        <div class="step-label">Read Google Ads page</div>
+        <div class="step-status" id="step-2-status">Idle</div>
+      </div>
+      <div class="step" id="step-3">
+        <div class="step-num">03</div>
+        <div class="step-label">Parse CPL data</div>
+        <div class="step-status" id="step-3-status">Idle</div>
+      </div>
+      <div class="step" id="step-4">
+        <div class="step-num">04</div>
+        <div class="step-label">Push to ClickUp</div>
+        <div class="step-status" id="step-4-status">Idle</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary -->
+  <div class="summary-bar" id="summary-bar" style="display:none">
+    <div class="summary-item">
+      <div class="summary-val" id="sum-total">—</div>
+      <div class="summary-label">Clients found</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-val green" id="sum-matched">—</div>
+      <div class="summary-label">Matched to tasks</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-val yellow" id="sum-unknown">—</div>
+      <div class="summary-label">No task ID</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-val green" id="sum-pushed">—</div>
+      <div class="summary-label">Pushed ✓</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-val red" id="sum-failed">—</div>
+      <div class="summary-label">Failed</div>
+    </div>
+  </div>
+
+  <!-- Results table -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+        Campaign Results
+        <span class="badge badge-gray" id="table-count">0 rows</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="btn btn-secondary" id="btn-select-all" style="padding:6px 12px;font-size:12px;" disabled="">Select all</button>
+      </div>
+    </div>
+    <div id="progress-wrap" style="display:none">
+      <div style="height:8px;"></div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:32px;"></th>
+            <th>Client / Campaign</th>
+            <th>Task ID</th>
+            <th style="text-align:right">New CPL</th>
+            <th style="text-align:right">Prev CPL</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="results-tbody">
+          <tr>
+            <td colspan="6">
+              <div class="empty">
+                <div class="empty-icon">📊</div>
+                <div class="empty-title">No data yet</div>
+                Open your Google Ads campaigns page and click <strong>Read Page</strong>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Log -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+        Activity Log
+      </div>
+      <button class="btn btn-secondary" onclick="clearLog()" style="padding:4px 10px;font-size:11px;">Clear</button>
+    </div>
+    <div class="log" id="log"><div class="log-line"><span class="log-time">20:23:59</span><span class="log-msg muted">CPL Sync ready</span></div><div class="log-line"><span class="log-time">20:23:59</span><span class="log-msg warn">Claude extension not found. Open this page from the Claude Chrome extension.</span></div></div>
+  </div>
+
+</main>
+
+<script>
+// ─── Task map: client keyword → { taskId, label, prevCpl } ───────────────────
+const TASK_MAP = [
+  { keywords: ['IR Auto Solutions', 'Nick Mcdevitt'],   campaigns: [
+      { keyword: 'PPF',        taskId: '86b6epjhv', label: 'IR Auto Solutions — PPF' },
+      { keyword: 'Tinting',    taskId: '86b6epjjb', label: 'IR Auto Solutions — Window Tint' },
+  ]},
+  { keywords: ['RTP Customs', 'Sam=Wassim'],            campaigns: [
+      { keyword: 'Powder',     taskId: '86b6epn3d', label: 'RTP Customs — Powder Coat' },
+      { keyword: 'Rim Repair', taskId: '86b6epn4k', label: 'RTP Customs — Wheel/Rim Repair' },
+      { keyword: 'Caliper',    taskId: '86b6epn4k', label: 'RTP Customs — Wheel/Rim Repair' },
+  ]},
+  { keywords: ['Pro Finish Wheels', 'Lenny'],           campaigns: [
+      { keyword: '',           taskId: '86b6epmjc', label: 'Pro Finish Wheels — Rim/Wheel Repair' },
+  ]},
+  { keywords: ['JD Wheel Repair', 'Joe Dale'],          campaigns: [
+      { keyword: '',           taskId: '86b6epm2n', label: 'JD Wheel Repair — Rim/Wheel Repair' },
+  ]},
+  { keywords: ['Primetime Autosport', 'Lee Almanza'],   campaigns: [
+      { keyword: '',           taskId: '86b6epj8b', label: 'Primetime Autosport — Lift Kits' },
+  ]},
+  { keywords: ['Expert Car Audio', 'Jim Constantin'],   campaigns: [
+      { keyword: '',           taskId: '86b6epd8b', label: 'Expert Car Audio — Car Audio' },
+  ]},
+  { keywords: ['Texas Auto Trim', 'Rick Patel'],        campaigns: [
+      { keyword: 'Ceramic',    taskId: '86b6eny00', label: 'Texas Auto Trim — Ceramic Coating' },
+      { keyword: 'Wrap',       taskId: '86b6eny19', label: 'Texas Auto Trim — Car Wrap' },
+  ]},
+  { keywords: ['Recon Central'],                        campaigns: [
+      { keyword: 'ZipCode',    taskId: '86b6enygq', label: 'Recon Central — Upholstery (ZipCodes)' },
+      { keyword: 'Upholstery', taskId: '86b6enygq', label: 'Recon Central — Auto Upholstery' },
+  ]},
+  { keywords: ['Tint Heaven'],                          campaigns: [
+      { keyword: '',           taskId: '86b6enrjf', label: 'Tint Heaven — Window Tint' },
+  ]},
+  { keywords: ['Viper Services'],                       campaigns: [
+      { keyword: '',           taskId: '86b6enq3p', label: 'Viper Services — Window Tint' },
+  ]},
+  { keywords: ['Audio Evolution'],                      campaigns: [
+      { keyword: '',           taskId: '86b6enknq', label: 'Audio Evolution — Car Audio' },
+  ]},
+  { keywords: ['Lakeland Ceramic Coating', 'Rafa Santos'], campaigns: [
+      { keyword: '',           taskId: '86b6enkce', label: 'Lakeland Ceramic Coating' },
+  ]},
+  { keywords: ['Prime Collision'],                      campaigns: [
+      { keyword: '',           taskId: '86b6enry8', label: 'Prime Collision — Collision Repair' },
+  ]},
+  { keywords: ['Mountain View Tint', 'Alex Ogilvie'],   campaigns: [
+      { keyword: '',           taskId: '86b79kmzx', label: 'Mountain View Tint — Residential Tint' },
+  ]},
+  { keywords: ['Mission Tint'],                         campaigns: [
+      { keyword: '',           taskId: '86b85v98f', label: 'Mission Tint — Tint' },
+  ]},
+  { keywords: ['Picture Perfect Detailers', 'Randy Dominguez'], campaigns: [
+      { keyword: '',           taskId: '86b93j156', label: 'Picture Perfect Detailers — Ceramic' },
+  ]},
+  { keywords: ['Mansor Customs', 'Sean Mansour'],       campaigns: [
+      { keyword: '',           taskId: '86b99krka', label: 'Mansor Customs — Wrap' },
+  ]},
+  { keywords: ['Total Package Detailing'],              campaigns: [
+      { keyword: '',           taskId: '86b6enmxn', label: 'Total Package Detailing — Ceramic' },
+  ]},
+];
+
+const LOOKER_STUDIO_URL  = 'https://datastudio.google.com/reporting/436e0bfc-8a10-4557-93c9-36e0dbd8e430';
+const GOOGLE_CPL_FIELD   = 'f435ed45-9e4e-421f-9436-cb847ea3adbf';
+const DATE_UPDATED_FIELD  = '6925ce10-00b1-4e02-8f3e-e84fd50d2533';
+const CLICKUP_MCP_URL    = 'https://mcp.clickup.com/mcp';
+
+// ─── State ────────────────────────────────────────────────────────────────────
+let rows = [];       // { label, taskId, campaignName, cpl, status, checked }
+let pushing = false;
+
+// ─── Logging ─────────────────────────────────────────────────────────────────
+function log(msg, type = '') {
+  const el = document.getElementById('log');
+  const now = new Date().toLocaleTimeString('en-US', { hour12: false });
+  const line = document.createElement('div');
+  line.className = 'log-line';
+  line.innerHTML = `<span class="log-time">${now}</span><span class="log-msg ${type}">${msg}</span>`;
+  el.appendChild(line);
+  el.scrollTop = el.scrollHeight;
+}
+function clearLog() { document.getElementById('log').innerHTML = ''; }
+
+// ─── Step helpers ─────────────────────────────────────────────────────────────
+function setStep(n, state, status) {
+  const el = document.getElementById(`step-${n}`);
+  el.className = 'step ' + state;
+  document.getElementById(`step-${n}-status`).textContent = status;
+}
+
+// ─── Read from Looker Studio backup ──────────────────────────────────────────
+async function readLookerStudio() {
+  document.getElementById('btn-looker').disabled = true;
+  document.getElementById('btn-read').disabled = true;
+  setStep(2, 'active', 'Opening Looker Studio…');
+  log('Opening Looker Studio backup report…');
+
+  // Open the report in a new tab so the extension can read it
+  window.open(LOOKER_STUDIO_URL, '_blank');
+
+  log('Looker Studio opened in a new tab. Switch to it, wait for it to load, then come back and click "Read Page".', 'warn');
+  setStep(2, 'active', 'Waiting — switch to Looker tab, then click Read Page');
+
+  // Re-enable Read Page so user can trigger it after switching tabs
+  document.getElementById('btn-read').disabled = false;
+  document.getElementById('btn-looker').disabled = false;
+
+  // Show a banner tip
+  const existing = document.getElementById('looker-tip');
+  if (!existing) {
+    const tip = document.createElement('div');
+    tip.id = 'looker-tip';
+    tip.style.cssText = 'background:var(--warn-dim);border:1px solid var(--warn);border-radius:8px;padding:12px 16px;font-size:12px;color:var(--warn);display:flex;gap:10px;align-items:center;';
+    tip.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span><strong>Looker Studio opened.</strong> Wait for the report to fully load in the new tab, then switch back here and click <strong>Read Page</strong> to extract the data.</span>
+      <button onclick="this.parentElement.remove()" style="margin-left:auto;background:none;border:none;color:var(--warn);cursor:pointer;font-size:16px;line-height:1;">×</button>`;
+    document.querySelector('main').insertBefore(tip, document.querySelector('.card'));
+  }
+}
+
+// ─── Extension check ─────────────────────────────────────────────────────────
+function checkExtension() {
+  const dot   = document.getElementById('conn-dot');
+  const label = document.getElementById('conn-label');
+  if (typeof window.claude !== 'undefined' || typeof window.__claudeExtension !== 'undefined') {
+    dot.className = 'dot green';
+    label.textContent = 'Extension connected';
+    setStep(1, 'done', 'Connected');
+    document.getElementById('btn-read').disabled = false;
+    document.getElementById('btn-looker').disabled = false;
+    log('Claude Chrome extension detected', 'success');
+  } else {
+    dot.className = 'dot yellow';
+    label.textContent = 'Extension not detected';
+    setStep(1, '', 'Not detected — open this page via Claude in Chrome');
+    log('Claude extension not found. Open this page from the Claude Chrome extension.', 'warn');
+  }
+}
+
+// ─── Read page via Claude API (using extension context) ───────────────────────
+async function readPage() {
+  document.getElementById('btn-read').disabled = true;
+  setStep(2, 'active', 'Reading page…');
+  log('Requesting page content from Claude extension…');
+
+  // Get the page text from the active Chrome tab via the extension
+  let pageText = '';
+  try {
+    // Claude in Chrome injects window.claude with a getPageText method
+    if (window.claude && window.claude.getPageText) {
+      pageText = await window.claude.getPageText();
+    } else {
+      // Fallback: ask the user to paste — prompt Claude API with instructions
+      pageText = document.body.innerText;
+    }
+  } catch (e) {
+    // If not running inside extension, grab visible page text as fallback
+    pageText = document.body.innerText;
+  }
+
+  log(`Page text captured (${pageText.length} chars)`);
+  setStep(2, 'done', 'Page read');
+  setStep(3, 'active', 'Parsing with Claude…');
+
+  // Ask Claude to extract the CPL data
+  await parseCPLWithClaude(pageText);
+}
+
+// ─── Parse via Anthropic API ──────────────────────────────────────────────────
+async function parseCPLWithClaude(pageText) {
+  log('Sending to Claude for parsing…');
+
+  const prompt = `You are parsing a Google Ads campaign report. Extract every campaign entry that has a real client name and a Cost/Conv (CPL) value.
+
+For each campaign, return a JSON array of objects with:
+- "client": the account/client name (e.g. "IR Auto Solutions")
+- "campaign": the campaign name (e.g. "BAD | Search | Tinting | 11.05.2024")  
+- "cpl": the dollar amount as a number (e.g. 26.37). Use 0 if the value is "—" or "$0.00"
+
+Only include rows where there is a real named client (not totals rows). Return ONLY valid JSON array, no markdown, no explanation.
+
+Page content:
+${pageText.slice(0, 40000)}`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 4000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+
+    const data = await res.json();
+    const text = data.content?.map(b => b.text || '').join('').trim();
+    const clean = text.replace(/```json|```/g, '').trim();
+    const parsed = JSON.parse(clean);
+
+    log(`Claude extracted ${parsed.length} campaign entries`, 'success');
+    setStep(3, 'done', `${parsed.length} entries parsed`);
+    matchAndRender(parsed);
+  } catch (err) {
+    log('Failed to parse response: ' + err.message, 'error');
+    setStep(3, '', 'Parse failed');
+    document.getElementById('btn-read').disabled = false;
+  }
+}
+
+// ─── Match parsed entries to task IDs ────────────────────────────────────────
+function matchAndRender(entries) {
+  rows = [];
+  const today = new Date().toISOString().slice(0, 10);
+
+  for (const entry of entries) {
+    let matched = null;
+
+    // Find matching task group
+    for (const group of TASK_MAP) {
+      const clientMatch = group.keywords.some(k =>
+        entry.client.toLowerCase().includes(k.toLowerCase())
+      );
+      if (!clientMatch) continue;
+
+      // Within group, find best campaign match
+      if (group.campaigns.length === 1) {
+        matched = group.campaigns[0];
+      } else {
+        matched = group.campaigns.find(c =>
+          c.keyword && entry.campaign.toLowerCase().includes(c.keyword.toLowerCase())
+        ) || group.campaigns[0];
+      }
+      break;
+    }
+
+    rows.push({
+      client:   entry.client,
+      campaign: entry.campaign,
+      cpl:      entry.cpl,
+      taskId:   matched ? matched.taskId : null,
+      label:    matched ? matched.label  : entry.client,
+      status:   'pending',
+      checked:  !!matched,
+      date:     today,
+    });
+  }
+
+  renderTable();
+  updateSummary();
+
+  const matched = rows.filter(r => r.taskId).length;
+  const unknown = rows.filter(r => !r.taskId).length;
+  log(`Matched ${matched} clients to ClickUp tasks, ${unknown} unmatched`, matched > 0 ? 'success' : 'warn');
+
+  document.getElementById('btn-push').disabled = matched === 0;
+  document.getElementById('btn-select-all').disabled = false;
+  document.getElementById('btn-read').disabled = false;
+  document.getElementById('summary-bar').style.display = 'flex';
+}
+
+// ─── Render table ─────────────────────────────────────────────────────────────
+function renderTable() {
+  const tbody = document.getElementById('results-tbody');
+  document.getElementById('table-count').textContent = `${rows.length} rows`;
+
+  if (rows.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6"><div class="empty"><div class="empty-icon">🔍</div><div class="empty-title">No campaigns found</div>Try a different page or date range.</div></td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = rows.map((row, i) => {
+    const statusHtml = row.status === 'pending'
+      ? `<span class="row-status"><div class="dot"></div> pending</span>`
+      : row.status === 'pushing'
+      ? `<span class="row-status"><div class="spinner"></div> pushing…</span>`
+      : row.status === 'success'
+      ? `<span class="row-status"><div class="dot green"></div> pushed</span>`
+      : row.status === 'skipped'
+      ? `<span class="row-status"><div class="dot" style="background:var(--muted)"></div> skipped</span>`
+      : `<span class="row-status"><div class="dot red"></div> failed</span>`;
+
+    const taskHtml = row.taskId
+      ? `<a href="https://app.clickup.com/t/${row.taskId}" target="_blank" class="task-id">${row.taskId}</a>`
+      : `<span class="cpl-na">— no match</span>`;
+
+    const disabledAttr = (!row.taskId || pushing) ? 'disabled' : '';
+
+    return `
+      <tr id="row-${i}">
+        <td><input type="checkbox" class="row-check" ${row.checked && row.taskId ? 'checked' : ''} ${!row.taskId ? 'disabled' : ''} onchange="toggleRow(${i}, this.checked)" /></td>
+        <td>
+          <div class="client-name">${row.label}</div>
+          <div class="campaign-name">${row.campaign}</div>
+        </td>
+        <td>${taskHtml}</td>
+        <td style="text-align:right">
+          <input class="cpl-input" type="number" step="0.01" value="${row.cpl.toFixed(2)}" onchange="updateCpl(${i}, this.value)" ${pushing ? 'disabled' : ''} />
+        </td>
+        <td style="text-align:right"><span class="cpl-old">—</span></td>
+        <td id="status-${i}">${statusHtml}</td>
+      </tr>`;
+  }).join('');
+}
+
+function toggleRow(i, checked) {
+  rows[i].checked = checked;
+  updateSummary();
+}
+
+function updateCpl(i, val) {
+  rows[i].cpl = parseFloat(val) || 0;
+}
+
+function updateSummary() {
+  const total   = rows.length;
+  const matched = rows.filter(r => r.taskId).length;
+  const unknown = rows.filter(r => !r.taskId).length;
+  const pushed  = rows.filter(r => r.status === 'success').length;
+  const failed  = rows.filter(r => r.status === 'failed').length;
+  document.getElementById('sum-total').textContent   = total;
+  document.getElementById('sum-matched').textContent = matched;
+  document.getElementById('sum-unknown').textContent = unknown;
+  document.getElementById('sum-pushed').textContent  = pushed;
+  document.getElementById('sum-failed').textContent  = failed;
+}
+
+// Select all toggle
+document.getElementById('btn-select-all').addEventListener('click', () => {
+  const anyUnchecked = rows.some(r => r.taskId && !r.checked);
+  rows.forEach(r => { if (r.taskId) r.checked = anyUnchecked; });
+  renderTable();
+  updateSummary();
+});
+
+// ─── Push to ClickUp via Claude API + MCP ────────────────────────────────────
+async function pushToClickUp() {
+  const selected = rows.filter(r => r.checked && r.taskId);
+  if (selected.length === 0) { log('No rows selected to push.', 'warn'); return; }
+
+  pushing = true;
+  document.getElementById('btn-push').disabled = true;
+  document.getElementById('btn-read').disabled = true;
+  document.getElementById('progress-wrap').style.display = 'block';
+  setStep(4, 'active', `Pushing 0 / ${selected.length}…`);
+  log(`Starting push for ${selected.length} tasks…`);
+
+  const today = new Date().toISOString().slice(0, 10);
+  let pushed = 0, failed = 0;
+
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    if (!row.checked || !row.taskId) {
+      if (!row.taskId) { row.status = 'skipped'; }
+      updateRowStatus(i);
+      continue;
+    }
+
+    row.status = 'pushing';
+    updateRowStatus(i);
+
+    try {
+      const prompt = `Use the ClickUp MCP tool to update task ${row.taskId}. 
+Set custom field "${GOOGLE_CPL_FIELD}" to "${row.cpl.toFixed(2)}" and custom field "${DATE_UPDATED_FIELD}" to "${today}".
+Respond with just: OK`;
+
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-6',
+          max_tokens: 1000,
+          messages: [{ role: 'user', content: prompt }],
+          mcp_servers: [{ type: 'url', url: CLICKUP_MCP_URL, name: 'clickup-mcp' }]
+        })
+      });
+
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      row.status = 'success';
+      pushed++;
+      log(`✓ ${row.label} → $${row.cpl.toFixed(2)}`, 'success');
+    } catch (err) {
+      row.status = 'failed';
+      failed++;
+      log(`✗ ${row.label}: ${err.message}`, 'error');
+    }
+
+    updateRowStatus(i);
+    updateSummary();
+
+    const progress = ((pushed + failed) / selected.length) * 100;
+    document.getElementById('progress-bar').style.width = progress + '%';
+    setStep(4, 'active', `Pushing ${pushed + failed} / ${selected.length}…`);
+
+    // Small delay between requests
+    await new Promise(r => setTimeout(r, 300));
+  }
+
+  setStep(4, 'done', `Done — ${pushed} pushed, ${failed} failed`);
+  log(`Push complete: ${pushed} succeeded, ${failed} failed`, pushed > 0 ? 'success' : 'warn');
+  pushing = false;
+  document.getElementById('btn-push').disabled = false;
+  document.getElementById('btn-read').disabled = false;
+}
+
+function updateRowStatus(i) {
+  const row = rows[i];
+  const el = document.getElementById(`status-${i}`);
+  if (!el) return;
+  const html = row.status === 'pending'
+    ? `<span class="row-status"><div class="dot"></div> pending</span>`
+    : row.status === 'pushing'
+    ? `<span class="row-status"><div class="spinner"></div> pushing…</span>`
+    : row.status === 'success'
+    ? `<span class="row-status"><div class="dot green"></div> pushed</span>`
+    : row.status === 'skipped'
+    ? `<span class="row-status"><div class="dot" style="background:var(--muted)"></div> skipped</span>`
+    : `<span class="row-status"><div class="dot red"></div> failed</span>`;
+  el.innerHTML = html;
+}
+
+// ─── Wire buttons ─────────────────────────────────────────────────────────────
+document.getElementById('btn-read').addEventListener('click', readPage);
+document.getElementById('btn-looker').addEventListener('click', readLookerStudio);
+document.getElementById('btn-push').addEventListener('click', pushToClickUp);
+
+// ─── Boot ─────────────────────────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  log('CPL Sync ready', 'muted');
+  checkExtension();
+});
+</script>
+
+
+</body></html>
